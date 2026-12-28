@@ -23,6 +23,8 @@ main{position:relative}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--pine);color:#fff}
 nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(5vw,12px)}
 nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:99px}nav a:hover{background:#ffffff26}
+nav svg,.shrt,.sum{display:none}
+.tg{all:unset;box-sizing:border-box;cursor:default;display:block;width:100%}
 /* hero */
 .hero{position:relative;background:#a9dce6 url(img/felt.png);overflow:hidden}
 .hero .txt{position:relative;z-index:2;text-align:center;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
@@ -101,6 +103,30 @@ legend{float:left;font-weight:800;margin-right:8px;width:110px}
 footer{background:var(--pine);color:#fff;font-size:15px}footer a{overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;z-index:40;width:max-content;max-width:92vw}
 @media(max-width:760px){#yarn .y1{stroke-width:5}#yarn .y2{stroke-width:3}.globe,.plan{grid-template-columns:minmax(0,1fr)}.tree{position:static}.tree svg{max-width:250px}.steps li{grid-template-columns:minmax(0,1fr)}.steps .r{justify-items:start;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:12px}legend{width:100%;margin-bottom:4px}.slot{grid-template-columns:minmax(0,1fr) auto}.slot label{grid-column:1/-1;margin-bottom:-6px}}
+@media(max-width:760px){
+html{scroll-padding-top:calc(10px + env(safe-area-inset-top,0px))}
+body{font-size:16px;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.band{padding-block:46px}.lead{font-size:16px}h2{font-size:31px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;box-shadow:0 -4px 0 #0002;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{padding:5px 4px;gap:0;overflow:visible}
+nav a{flex:1 1 0;display:grid;justify-items:center;gap:2px;padding:5px 0;min-height:54px;font-size:13px;border-radius:14px}
+nav a[aria-current]{background:#ffffff2e}nav svg{display:block;width:25px;height:25px}.lg{display:none}.shrt{display:inline}
+.hero .txt{padding-top:calc(26px + env(safe-area-inset-top,0px))}.hero svg.scene{height:270px;margin-top:-14px}
+.line{gap:16px;margin-inline:-16px;padding-inline:16px;margin-top:14px}.pol img{height:220px}
+.globe{gap:18px}#gl{max-width:210px}#won{margin-top:16px;padding:22px}.row .btn{flex:1 1 100%}.globe .row .btn{flex:1 1 0;padding-inline:10px}
+.fil{gap:10px;margin:18px 0 14px}fieldset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:3px 16px}fieldset::-webkit-scrollbar{display:none}fieldset .chip{flex:none}
+legend{float:none;width:auto;padding:0;margin:0 0 2px}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:0 16px 12px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 82%;scroll-snap-align:start}.card .top{height:98px}.card .top svg{width:70px;height:70px}.card .top b{bottom:18px}.card .top span{top:18px}.card .bd{padding:15px 17px 17px;gap:8px}
+.act .lk,.act select{flex:1 1 100%;justify-content:center}
+.tree svg{max-width:230px}.plan{margin-top:20px}
+.day{padding:4px 16px;margin-bottom:10px}.tg{cursor:pointer;padding:12px 34px 12px 0;position:relative;min-height:48px}.tg::after{content:"";position:absolute;right:6px;top:20px;width:11px;height:11px;border:solid var(--berry);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.open .tg::after{transform:translateY(5px) rotate(225deg)}.dh .big{font-size:21px}.day:not(.open) .more{display:none}.day:not(.open) .sum{display:block;font-size:15px;font-weight:600;margin-top:4px}.more{padding-bottom:14px}
+.slot{margin-top:12px}.tot button{width:100%}
+.steps{gap:9px;margin-top:20px}.steps li{grid-template-columns:72px minmax(0,1fr);padding:13px 14px;gap:4px 10px;align-items:start}.steps .big{font-size:17px;padding-top:2px}.steps b{font-size:17px}.steps .r{grid-column:2;gap:8px 12px}
+.server{margin:18px 0}.cols{gap:20px}.tip{padding:15px 16px}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -125,7 +151,7 @@ footer{background:var(--pine);color:#fff;font-size:15px}footer a{overflow-wrap:a
 <symbol id="needle" viewBox="0 0 64 64"><path fill="#fff" d="M30 2h4v12h-4zM29 26h6l6 34H23z"/><path fill="#ffcd2e" d="M8 22q24-18 48 0l-10 6H18z"/><path fill="#12423a" d="M30 34h4l2 26h-8z"/></symbol>
 </defs></svg>
 
-<nav aria-label="Sections"><div><a href="#pick">Pick a plan</a><a href="#days">Our days</a><a href="#seattle">Seattle</a><a href="#food">Food</a><a href="#downtown">Downtown</a><a href="#know">Good to know</a></div></nav>
+<nav aria-label="Sections"><div><a href="#pick"><svg aria-hidden="true"><use href="#tree"/></svg><span class="lg">Pick a plan</span><span class="shrt">Pick</span></a><a href="#days"><svg aria-hidden="true"><use href="#star"/></svg><span class="lg">Our days</span><span class="shrt">Days</span></a><a href="#seattle"><svg aria-hidden="true"><use href="#needle"/></svg><span class="lg">Seattle</span><span class="shrt">Seattle</span></a><a href="#food"><svg aria-hidden="true"><use href="#fish"/></svg><span class="lg">Food</span><span class="shrt">Food</span></a><a href="#downtown"><svg aria-hidden="true"><use href="#city"/></svg><span class="lg">Downtown</span><span class="shrt">City</span></a><a href="#know"><svg aria-hidden="true"><use href="#mug"/></svg><span class="lg">Good to know</span><span class="shrt">Tips</span></a></div></nav>
 <header class="hero"><canvas id="snow" aria-hidden="true"></canvas>
 <div class="txt"><h1>Morkous + Kellini Christmas in BC</h1><p>Two families, Nicole, one house in Maple Ridge and far too many snacks. December 28 to January 9.</p></div>
 <svg class="scene" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -143,7 +169,7 @@ footer{background:var(--pine);color:#fff;font-size:15px}footer a{overflow-wrap:a
 
 <main id="main"><svg id="yarn" aria-hidden="true"><path class="y1"/><path class="y2"/><g id="van"><path fill="#1f6a5c" d="M-20-34h36l6 7h-46z"/><path fill="#ffcd2e" d="M-28-27h42q12 2 16 14l5 3v14h-68v-22q0-9 5-9z"/><path fill="#fff" d="M-26-22h12v11h-12zM-10-22H4v11h-14zM8-22h6q7 2 10 11H8z"/><circle cx="-16" cy="4" r="7" fill="#16302b"/><circle cx="20" cy="4" r="7" fill="#16302b"/></g></svg>
 
-<section class="band berry"><div class="in"><h2>The crew</h2><p class="lead">Five of us are here this week. From December 30 we are all 11. Swipe the photo line.</p><div class="line" id="ph" tabindex="0" aria-label="Family photos"></div></div></section>
+<section class="band berry"><div class="in"><h2>The crew</h2><p class="lead">Five of us are here this week. From December 30 we are all 11. Swipe the photos.</p><div class="line" id="ph" tabindex="0" aria-label="Family photos"></div></div></section>
 
 <section class="band ice"><div class="in globe" id="gb"><button id="gl" aria-label="Shake the snow globe"><svg viewBox="0 0 340 380"><path fill="#7d1320" d="M66 296h208l26 66H40z"/><path fill="none" stroke="#ffffffb8" stroke-width="3" stroke-dasharray="10 8" d="M56 346h228"/><circle cx="170" cy="160" r="148" fill="#12423a"/><circle cx="170" cy="160" r="138" fill="#7cc4d4"/><clipPath id="cc"><circle cx="170" cy="160" r="138"/></clipPath><g clip-path="url(#cc)"><path fill="#d9f1f5" d="M20 220 110 100 160 170 220 80 330 230z"/><path fill="#1f6a5c" d="m90 120 34 56h-16l28 50H44l28-50H56z"/><path fill="#b3202e" d="M180 190h80v50h-80z"/><path fill="#fff" d="m166 194 54-50 54 50z"/><path fill="#ffcd2e" d="M210 208h20v32h-20z"/><path fill="#fff" d="M20 236q150-40 300 0v80H20z"/><g id="fk" fill="#fff"></g></g><path fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7" d="M66 104q18-44 58-60"/></svg></button>
 <div><h2>Can't decide? Shake it.</h2><p class="lead">The globe picks for you, using the group size, mood and weather you set below.</p><div class="row"><button class="btn" id="g1">Pick our activity</button><button class="btn w" id="g2">Pick our dinner</button></div><div id="won" aria-live="polite"></div></div></div></section>
@@ -212,14 +238,15 @@ const when=a=>a.only?'Jan 5, 7 and 9 only':a.from?'January 1 only':a.to?'Until '
 const card=a=>`<article class="card" style="--c:${COL[a.ic]}"><div class="top"><span>${W[a.w]}</span><b>${cost(a)}</b><svg aria-hidden="true"><use href="#${a.ic}"/></svg></div><div class="bd"><h3>${a.n}</h3><small>${[a.area,a.drive,when(a)].filter(Boolean).join(' · ')}</small><p>${a.d}</p><p class="sm">${a.g}</p><p class="pr">${grp(a)}${a.px?` <span class="sm">(${a.px})</span>`:''}</p><div class="act">${map(a.q)}<select id="add-${a.id}" data-add="${a.id}" aria-label="Add ${a.n} to a day"><option value="">Add to a day</option>${DAYS.filter(d=>runs(a,d.d)).map(d=>`<option value="${d.d}">${nice(d.d,{weekday:'short',month:'short',day:'numeric'})}</option>`).join('')}</select></div></div></article>`;
 const KT={vegan:['All vegan','#1f6a5c','leaf'],veg:['Vegetarian','#3c8a5a','leaf'],fish:['Seafood','#2b7d8f','fish'],mix:['Choose with care','#c9553a','mug']};
 const ecard=a=>`<article class="card" style="--c:${KT[a.t][1]}"><div class="top"><span>${KT[a.t][0]}</span><b>${cost(a)}</b><svg aria-hidden="true"><use href="#${KT[a.t][2]}"/></svg></div><div class="bd"><h3>${a.n}</h3><small>${a.area} · ${a.h}</small><dl><dt>Order</dt><dd>${a.o}</dd><dt>Watch</dt><dd>${a.w}</dd><dt>Group</dt><dd>${a.g}</dd></dl><p class="pr">About ${grp(a)}</p><div class="act">${map(a.q)}</div></div></article>`;
-function picks(){const l=pool();$('#cnt').textContent=l.length?`${l.length} ideas match`:'';$('#ac').innerHTML=l.map(card).join('')||'<p>Nothing matches all of that. Try "Any" for the mood or the weather.</p>';
+function picks(){const l=pool();$('#cnt').textContent=l.length?`${l.length} ideas match`:'';$('#ac').scrollLeft=$('#ec').scrollLeft=0;$('#ac').innerHTML=l.map(card).join('')||'<p>Nothing matches all of that. Try "Any" for the mood or the weather.</p>';
  $('#ec').innerHTML=EAT.filter(e=>!kind||e.t===kind).map(ecard).join('');$('#go').textContent=S.g;
  $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g?+c.dataset.g===S.g:(c.dataset.k==='kind'?kind:S[c.dataset.k])===c.dataset.v))}
 
 const SL=[['m','Morning'],['f1','Day'],['e','Evening'],['eat','Dinner']];
 const opts=(d,k)=>{const c=get(d,k),l=k==='eat'?EAT:ACT.filter(a=>a.w===slotOf(k)||(k==='f1'&&a.w==='m'));return`<option value="">${k==='eat'?'Cook at home':'Free time'}</option>`+l.filter(a=>runs(a,d.d)||a.id===c).map(a=>`<option value="${a.id}"${a.id===c?' selected':''}>${a.n} (${cost(a)})</option>`).join('')};
 const total=(d)=>{const t={};SL.forEach(([k])=>{const a=(k==='eat'?E:A)[get(d,k)];if(a&&a.p)t[a.cur]=(t[a.cur]||0)+a.p});const f=n=>Object.entries(t).map(([c,v])=>c+(v*n).toLocaleString('en-US')).join(' + ');return Object.keys(t).length?`About ${f(1)} each, ${f(d.g)} for ${d.g}`:'A free day'};
-const dayHTML=d=>`<div class="dh"><span class="big">${nice(d.d)}</span><span class="sm">${d.g===5?'5 of us':'All 11'} · ${d.wx||'forecast not out yet'}</span></div>${SL.map(([k,t])=>{const a=(k==='eat'?E:A)[get(d,k)];return`<div class="slot"><label for="s-${d.d}-${k}">${t}</label><select id="s-${d.d}-${k}" data-d="${d.d}" data-s="${k}">${opts(d,k)}</select>${a&&a.q?`<a class="lk" href="${MAP(a.q)}" target="_blank" rel="noopener" aria-label="${a.n} on Google Maps">Map</a>`:''}</div>`}).join('')}${d.note?`<p class="nt">${d.note}</p>`:''}<div class="tot"><b>${total(d)}</b><button id="b-${d.d}" data-done="${d.d}" aria-pressed="${!!S.done[d.d]}">${S.done[d.d]?'Take ornament down':'Day done, hang ornament'}</button></div>`;
+const sum=d=>SL.map(([k])=>(k==='eat'?E:A)[get(d,k)]?.n).filter(Boolean).join(', ')||'Free day';
+const dayHTML=d=>`<button class="tg" id="t-${d.d}" data-open="${d.d}" aria-expanded="${$('#d-'+CSS.escape(d.d)).classList.contains('open')}"><span class="dh"><span class="big">${nice(d.d)}</span><span class="sm">${d.g===5?'5 of us':'All 11'} · ${d.wx||'forecast not out yet'}</span></span><span class="sum">${sum(d)}</span></button><div class="more">${SL.map(([k,t])=>{const a=(k==='eat'?E:A)[get(d,k)];return`<div class="slot"><label for="s-${d.d}-${k}">${t}</label><select id="s-${d.d}-${k}" data-d="${d.d}" data-s="${k}">${opts(d,k)}</select>${a&&a.q?`<a class="lk" href="${MAP(a.q)}" target="_blank" rel="noopener" aria-label="${a.n} on Google Maps">Map</a>`:''}</div>`}).join('')}${d.note?`<p class="nt">${d.note}</p>`:''}<div class="tot"><b>${total(d)}</b><button id="b-${d.d}" data-done="${d.d}" aria-pressed="${!!S.done[d.d]}">${S.done[d.d]?'Take ornament down':'Day done, hang ornament'}</button></div></div>`;
 $('#dl').innerHTML=DAYS.map(d=>`<article class="day" id="d-${d.d}"></article>`).join('');
 const P=[[160,96],[126,150],[186,158],[104,212],[158,206],[212,218],[78,276],[132,266],[186,272],[240,282],[92,336],[160,328],[228,340]],OC=['#ffcd2e','#ff8a8f','#fff','#8fd6e6'];
 $('#tr').innerHTML=`<svg viewBox="0 0 320 420" role="group" aria-label="Christmas tree with one ornament for each day"><path fill="#7a4a24" d="M140 376h40v38h-40z"/><path fill="#2f8a6c" d="m160 40 66 92h-26l56 76h-28l66 88h-28l38 84H16l38-84H26l66-88H64l56-76H94z"/><path fill="#26765b" d="m160 40 66 92h-26l56 76h-28l66 88h-28l38 84H160z"/><path fill="none" stroke="#ffffffb0" stroke-width="3" stroke-dasharray="9 8" d="M106 140q54 26 108 0M78 226q82 34 164 0M50 306q110 42 220 0"/><path id="star" d="m160 6 9 20 22 2-17 14 5 22-19-12-19 12 5-22-17-14 22-2z"/>${DAYS.map((d,i)=>`<g class="orn" data-j="${d.d}" style="--oc:${OC[i%4]}"><title>${nice(d.d)}</title><circle cx="${P[i][0]}" cy="${P[i][1]}" r="17"/><text x="${P[i][0]}" y="${P[i][1]+5}">${dt(d.d).getDate()}</text></g>`).join('')}</svg><p id="tm" style="font-weight:600"></p>`;
@@ -238,6 +265,8 @@ $('#wk').innerHTML=WALK.map(([n,d,t,p,q],i)=>`<li><span class="big">Stop ${i+1}<
 
 document.addEventListener('click',e=>{const c=e.target.closest('.chip'),o=e.target.closest('.orn'),b=e.target.closest('[data-done]');
  if(c){if(c.dataset.g)S.g=+c.dataset.g;else if(c.dataset.k==='kind')kind=c.dataset.v;else S[c.dataset.k]=c.dataset.v;save();picks()}
+ const tg=e.target.closest('[data-open]');if(tg){const on=$('#d-'+CSS.escape(tg.dataset.open)).classList.toggle('open');tg.setAttribute('aria-expanded',on)}
+ if(o){const x=$('#d-'+CSS.escape(o.dataset.j));x.classList.add('open');x.querySelector('.tg').setAttribute('aria-expanded',true)}
  if(o)$('#d-'+CSS.escape(o.dataset.j)).scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
  if(b){const k=b.dataset.done;S.done[k]=!S.done[k];save();day(DAYS.find(d=>d.d===k));tree();$('#b-'+CSS.escape(k)).focus({preventScroll:true});if(S.done[k])toast('Ornament is up!')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s){put(t.dataset.d,t.dataset.s,t.value);document.getElementById(t.id)?.focus({preventScroll:true})}
@@ -248,6 +277,7 @@ $('#rs').onclick=()=>{S.p={};save();DAYS.forEach(day);toast('Back to the first p
 $('#sv').onclick=()=>copy('Hi! We eat fish and seafood. No meat, no chicken, no eggs, no cheese. Can you help us choose?','Copied');
 $('#cp').onclick=()=>copy('Our Vancouver plan\n\n'+DAYS.map(d=>nice(d.d)+'\n'+SL.map(([k,t])=>{const a=(k==='eat'?E:A)[get(d,k)];return a?`- ${t}: ${a.n} (${cost(a)})`:''}).filter(Boolean).join('\n')).join('\n\n'),'Plan copied. Paste it in the chat.');
 
+const now=new Date(),iso=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`,cur=(DAYS.find(d=>d.d>=iso)||DAYS[0]).d;$('#d-'+CSS.escape(cur)).classList.add('open');
 picks();DAYS.forEach(day);tree();won(A.lafarge);
 
 // yarn road
@@ -260,6 +290,8 @@ let q=0;function go(){q=0;if(!len)return;if(calm){y1.style.strokeDashoffset=y2.s
  const pt=y2.getPointAtLength(a),pv=y2.getPointAtLength(Math.max(0,a-6)),dx=pt.x-pv.x,dy=pt.y-pv.y,flip=dx<-.5?-1:1;y1.style.strokeDashoffset=y2.style.strokeDashoffset=len-a;
  const sm=innerWidth<760,k=sm?.4:1,o=sm?15:38,px=Math.min($('#main').clientWidth-o,Math.max(o,pt.x)),r=Math.abs(dx)>1?Math.max(-35,Math.min(35,Math.atan2(dy,Math.abs(dx))*57.3)):0;van.setAttribute('transform',`translate(${px} ${pt.y}) scale(${flip*k} ${k}) rotate(${r})`)}
 addEventListener('scroll',()=>{q=q||requestAnimationFrame(go)},{passive:true});const layRO=new ResizeObserver(lay);layRO.observe($('#main'));
+
+const nv=new IntersectionObserver(es=>es.forEach(e=>{const a=$(`nav a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});$$('main>section[id]').forEach(x=>nv.observe(x));
 
 // snow in the hero
 const cv=$('#snow'),cx=cv.getContext('2d');let fl=[],vis=true;
