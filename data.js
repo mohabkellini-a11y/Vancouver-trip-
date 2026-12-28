@@ -18,6 +18,7 @@ const ACT = [
  {id:'downtown',n:'Downtown in one walk',w:'f',mood:['city','easy'],wx:['dry','rain'],p:0,area:'Downtown',drive:'about 1 hr',ic:'city',q:'Canada Place Vancouver',d:'Gastown, Canada Place, Coal Harbour, Robson Street and English Bay. The full route is in the Downtown section below.',g:'Free. Take the West Coast Express or SkyTrain if nobody wants to park.'},
  {id:'aquarium',n:'Vancouver Aquarium',w:'f',mood:['cozy','city'],wx:['rain','dry'],p:48,cur:'C$',px:'C$42 to C$58 by date, child about C$28',area:'Stanley Park',drive:'about 1 hr',ic:'fish',q:'Vancouver Aquarium 845 Avison Way Vancouver',d:'Sea otters, jellyfish and sea lions in the middle of Stanley Park. The best rain plan with a kid in the group.',g:'Open 10 am to 5 pm, until 4 pm on Dec 31 and Jan 1. Buy online.'},
  {id:'science',n:'Science World',w:'f',mood:['cozy','city'],wx:['rain','snow'],p:39,cur:'C$',px:'child about C$27',area:'False Creek',drive:'about 55 min',ic:'globe',q:'Science World 1455 Quebec St Vancouver',d:'Hands-on science in the giant silver ball. Adults end up playing too.',g:'Open 10 am to 5 pm. Short hours on Dec 31 (to 3 pm) and Jan 1 (from noon).'},
+ {id:'northvan',n:'Lonsdale Quay and Shipyards day',w:'f',mood:['city','easy','cozy'],wx:['rain','dry'],p:40,cur:'C$',px:'estimate: sushi lunch, a snack, a warm drink and skate rental',area:'North Vancouver',drive:'about 1 hr',ic:'skate',q:'Lonsdale Quay Market 123 Carrie Cates Ct North Vancouver',d:'Cheap sushi, a covered market, free skating under a roof and the best view of downtown across the water.',g:'A good rain day. The hour by hour plan is in the North Van section.'},
  {id:'granville',n:'Granville Island and the little ferries',w:'f',mood:['city','easy','cozy'],wx:['rain','dry'],p:22,cur:'C$',px:'estimate: ferry pass, plus food you choose',area:'Granville Island',drive:'about 1 hr',ic:'boat',q:'Granville Island Public Market 1689 Johnston St Vancouver',d:'A covered food market, artist shops and tiny ferries on False Creek. Great salmon and fruit here.',g:'Market is open 9 am to 6 pm. Split up, buy different things, then meet at one table.'},
  {id:'langley',n:'Fort Langley village',w:'f',mood:['easy','cozy'],wx:['dry','rain'],p:9,cur:'C$',px:'estimate for the historic fort, village is free',area:'Langley',drive:'about 25 min',ic:'cabin',q:'Fort Langley National Historic Site 23433 Mavis Ave',d:'Old wooden streets, small shops, river path and a real 1800s fort with fire pits and stories.',g:'Close to home, so it is perfect after a late night. Fort is open 10 am to 4:30 pm.'},
  {id:'steveston',n:'Steveston fishing village',w:'f',mood:['easy','city'],wx:['dry'],p:25,cur:'C$',px:'estimate, a fish lunch',area:'Richmond',drive:'about 1 hr',ic:'boat',q:'Steveston Fishermans Wharf 3800 Bayview St Richmond BC',d:'Buy fish from the boats, walk the boardwalk, watch the sunset at Garry Point.',g:'Made for a fish-eating family. Go on a dry day.'},
@@ -46,6 +47,10 @@ const ACT = [
 // Food. veg: 'vegan' = whole menu is plant based, 'veg' = vegetarian kitchen, 'fish' = seafood, 'mix' = choose carefully
 const EAT = [
  {id:'humble',n:'Humble Roots Cafe',t:'mix',area:'Maple Ridge',p:20,cur:'C$',q:'Humble Roots Cafe & Deli 13179 224 St Maple Ridge',h:'Daily 9 am to 3 pm',o:'Vegan and vegetarian sandwiches, like the agedashi',w:'Skip the brunch eggs',g:'Go early, small room',shut:[]},
+ {id:'tokyo',n:'Little Tokyo Sushi',t:'fish',area:'North Vancouver',p:18,cur:'C$',q:'Little Tokyo Sushi 152 Chadwick Ct North Vancouver',h:'Mondays 10:30 am to 8 pm',o:'Salmon, tuna, avocado and cucumber rolls, plus veggie gyoza (6 for about C$9)',w:'No mayo, no tempura, no fake crab, no tamago. Ask if the gyoza has egg',g:'Small room. Call first for 8: 604-980-3365'},
+ {id:'kumo',n:'Sushi Kumo',t:'fish',area:'North Vancouver',p:28,cur:'C$',q:'Sushi Kumo 180 E 2nd St North Vancouver',h:'Mondays 11:30 am to 9:30 pm',o:'Small, fresh rolls and nigiri',w:'No mayo, no tempura, no fake crab',g:'Nicer room, a little more money. Backup if Little Tokyo is full'},
+ {id:'baohaus',n:'BAOHAUS Dumplings',t:'mix',area:'Burnaby',p:18,cur:'C$',q:'BAOHAUS Dumplings & Drinks 6271 Kingsway Burnaby',h:'Daily 9 am to 7 pm',o:'Seafood dumplings with shrimp and scallop, and the veggie Garden Harmony ones. Most cost about C$1 each',w:'Ask for no pork and no egg in the filling',g:'Call before you go with 8: 604-336-3937. They sell frozen bags too'},
+ {id:'buddha',n:'Buddha-Full',t:'vegan',area:'North Vancouver',p:17,cur:'C$',q:'Buddha-Full 106 W 1st St North Vancouver',h:'Mondays 9:30 am to 6 pm',o:'Chickpea "tuna" wrap, big bowls, warm drinks',w:'Plant-based kitchen, still say no egg and no cheese',g:'Good warm-up stop, a few minutes from the Quay'},
  {id:'hako',n:'Hako Sushi',t:'fish',area:'Maple Ridge',p:25,cur:'C$',q:'Hako Sushi 22709 Lougheed Hwy Maple Ridge',h:'11:30 am to 9 pm, closed Jan 1',o:'Sashimi, salmon and tuna rolls, avocado and yam rolls',w:'No mayo, no tempura, no fake crab',g:'Order trays to take home for 11',shut:['2027-01-01']},
  {id:'maple',n:'Maple Sushi',t:'fish',area:'Maple Ridge',p:22,cur:'C$',q:'Maple Sushi 22282 Dewdney Trunk Rd Maple Ridge',h:'11:30 am to 9:30 pm, closed Mon and Tue',o:'Guests like the vegan options here',w:'No mayo, no tempura, no fake crab',g:'Good takeout',off:[1,2]},
  {id:'desi',n:'Desi Village',t:'mix',area:'Maple Ridge',p:28,cur:'C$',q:'Desi Village Indian Cuisine 20830 Lougheed Hwy Maple Ridge',h:'From 11 am, late most nights',o:'Chana masala, dal, baingan bharta, fish curry, rice, roti',w:'No paneer. Ask about cream and egg in the naan',g:'Easy to share. A good first dinner for 11'},
@@ -65,8 +70,8 @@ const EAT = [
 ];
 
 const DAYS = [
- {d:'2026-12-28',wx:'46° / 42°F, mostly cloudy, 20% rain',f:'dry',g:5,m:'kanaka',f1:'langley',e:'brightnights',eat:'desi'},
- {d:'2026-12-29',wx:'48° / 41°F, cloudy, 30% rain',f:'dry',g:5,m:'golden',f1:'steveston',e:'lafarge',eat:'hako',note:'Sleep early. Seattle starts at 7 am.'},
+ {d:'2026-12-28',wx:'46° / 42°F, drizzle, 45% rain, windy',f:'rain',g:8,m:'lynn',f1:'northvan',e:'lafarge',eat:'baohaus',note:'North Vancouver day for 8. Call BAOHAUS and Little Tokyo in the morning.'},
+ {d:'2026-12-29',wx:'48° / 41°F, cloudy, 30% rain',f:'dry',g:5,m:'golden',f1:'steveston',e:'brightnights',eat:'hako',note:'Last night of Bright Nights. Go right at 5 pm and sleep early. Seattle starts at 7 am.'},
  {d:'2026-12-30',wx:'Seattle 47° / 40°F, 65% rain',f:'rain',g:5,m:'',f1:'seattle',e:'',eat:'',note:'The rest of the family lands today. See the airport tip in the Seattle plan.'},
  {d:'2026-12-31',wx:'45° / 37°F, drizzle, 30% rain',f:'dry',g:11,m:'slow',f1:'granville',e:'ownplans',eat:'',note:'Kept light, so everybody has energy for tonight.'},
  {d:'2027-01-01',wx:'44° / 35°F, cloudy, 25% rain',f:'dry',g:11,m:'slow',f1:'polar',e:'robson',eat:'coast'},
@@ -106,4 +111,23 @@ const WALK = [
  ['Stanley Park Totem Poles','The most famous photo stop in the park.','30 min','Free','Totem Poles Brockton Point Stanley Park Vancouver'],
  ['Robson Street and Robson Square','Shops, hot drinks, then the free ice rink.','60 min','Free, skates about C$6','Robson Square Ice Rink 800 Robson St Vancouver'],
  ['English Bay','Finish here for sunset, about 4:25 pm.','30 min','Free','English Bay Beach Vancouver']
+];
+
+const NV = [
+ ['9:15 am','Leave Maple Ridge','Two cars for 8. Rain jackets, gloves for skating, dry socks.','',''],
+ ['10:15 am','Lynn Canyon bridge','Free suspension bridge and a short forest walk to the pools. Beautiful in light rain. The steps get slippery.','Free','Lynn Canyon Suspension Bridge 3663 Park Rd North Vancouver'],
+ ['11:45 am','Lunch: Little Tokyo Sushi','Get there before noon. Order salmon, tuna and avocado rolls to share, plus veggie gyoza. Small room, so call first: 604-980-3365.','about C$18','Little Tokyo Sushi 152 Chadwick Ct North Vancouver'],
+ ['1:00 pm','Lonsdale Quay Market','Indoor and dry. Walk the stalls and try the must-try food below.','Free, snacks about C$8','Lonsdale Quay Market 123 Carrie Cates Ct North Vancouver'],
+ ['2:00 pm','Skate at the Shipyards','The rink has a roof, so rain is fine. It stops for ice cleaning at 3:30.','Free, skates about C$8','The Shipyards Skate Plaza 125 Victory Ship Way North Vancouver'],
+ ['3:30 pm','Warm up at Buddha-Full','Plant-based cafe with warm drinks. Open until 6.','about C$6 for a drink','Buddha-Full 106 W 1st St North Vancouver'],
+ ['4:10 pm','Pier walk and city lights','It gets dark about 4:25. Downtown lights up across the water. Best photo of the day.','Free','Burrard Dry Dock Pier North Vancouver'],
+ ['4:45 pm','Drive to Burnaby','Rush hour on the bridge, so allow about an hour. It is on the way home.','',''],
+ ['5:45 pm','Dinner: BAOHAUS Dumplings','Handmade dumplings in many colours, most about C$1 each. They close at 7, so do not come late. Call first: 604-336-3937.','about C$18','BAOHAUS Dumplings & Drinks 6271 Kingsway Burnaby'],
+ ['7:30 pm','Lights at Lafarge','A free walk around the lake lights in Coquitlam, on the way home. Skip it if everyone is wet or tired.','Free','Lafarge Lake Town Centre Park Coquitlam BC']
+];
+const NVEAT = [
+ ['Seafood dumplings','about C$1 each','Shrimp and scallop, at BAOHAUS. Ask for no pork and no egg.','BAOHAUS Dumplings & Drinks 6271 Kingsway Burnaby'],
+ ['BC smoked salmon','price by weight','From the fish counter at the Quay. Ask to taste a piece first.','Lonsdale Quay Market 123 Carrie Cates Ct North Vancouver'],
+ ['Black sesame balls','a few dollars','Warm, crispy and chewy, at Heritage Asian Eatery in the Quay. Noon to 7 pm.','Heritage Asian Eatery Lonsdale Quay North Vancouver'],
+ ['Chickpea "tuna" wrap','about C$17','At Buddha-Full. Good for anyone who wants a break from fish.','Buddha-Full 106 W 1st St North Vancouver']
 ];
